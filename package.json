@@ -26,7 +26,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/woodenconsulting/scim2-ast"
+    "url": "git+https://github.com/woodenconsulting/scim2-ast.git"
   },
   "keywords": [
     "scim",

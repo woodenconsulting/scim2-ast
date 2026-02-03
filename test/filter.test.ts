@@ -65,4 +65,35 @@ describe("filter", () => {
         const ret = users.filter(f);
         assert.deepEqual(ret, [users[0]]);
     });
+
+    it("eq operator with array property (match)", () => {
+        const f = filter(parse(`roles eq "admin"`));
+        const users = [
+            { roles: ["admin", "user"] },
+            { roles: ["user"] }
+        ];
+        const ret = users.filter(f);
+        assert.deepEqual(ret, [users[0]]);
+    });
+
+    it("eq operator with array property (no match)", () => {
+        const f = filter(parse(`roles eq "superadmin"`));
+        const users = [
+            { roles: ["admin", "user"] },
+            { roles: ["user"] }
+        ];
+        const ret = users.filter(f);
+        assert.deepEqual(ret, []);
+    });
+
+    it("pr operator with empty array", () => {
+        const f = filter(parse(`roles pr`));
+        const users = [
+            { roles: [] },
+            { roles: ["admin"] },
+            { other: "value" } // roles undefined
+        ];
+        const ret = users.filter(f);
+        assert.deepEqual(ret, [users[1]]);
+    });
 });

@@ -1,6 +1,6 @@
 {
   "name": "scim2-ast",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "SCIM 2.0 filter parser with extended support for custom operators like in, nin, any, all, etc.",
   "main": "dist/index.js",
   "module": "dist/index.mjs",

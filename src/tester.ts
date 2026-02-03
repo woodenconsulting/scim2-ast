@@ -78,9 +78,15 @@ export class Tester {
     return this.attrTest(path.slice(1), r[key], op);
   }
   pr(r: any, _?: CompValue): boolean {
+    if (Array.isArray(r) && r.length === 0) {
+			return false;
+		}
     return r !== undefined;
   }
   eq(r: any, v: CompValue): boolean {
+    if (Array.isArray(r)) {
+      return r.includes(v);
+    }
     if (v === null && r === undefined) return true;
     return r === v;
   }

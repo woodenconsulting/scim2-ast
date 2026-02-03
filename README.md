@@ -102,6 +102,11 @@ The following operators are defined in [RFC 7644 Section 3.4.2.2](https://datatr
 | `or` | Logical OR | `title pr or active eq true` | `{ op: "or", filters: [...] }` |
 | `not` | Logical NOT | `not (userType eq "Employee")` | `{ op: "not", filter: { ... } }` |
 
+### Array Handling
+
+- **`eq`**: If the attribute is an array, `eq` checks if the comparison value exists within that array (standard SCIM behavior for multi-valued attributes).
+- **`pr`**: Returns `false` if the attribute is an empty array `[]` (treats empty arrays as "not present").
+
 ### Extended Operators
 
 These operators are not part of the standard SCIM 2.0 spec but are supported by this library for enhanced filtering capabilities.

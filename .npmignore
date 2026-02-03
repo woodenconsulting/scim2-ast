@@ -1,0 +1,17 @@
+# Tests
+test/
+
+# Config
+tsconfig.json
+.gitignore
+.npmignore
+
+# Dependencies and Logs
+node_modules/
+.pnpm-store/
+pnpm-lock.yaml
+*.log
+
+# Editor
+.vscode/
+.idea/

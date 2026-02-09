@@ -1,0 +1,50 @@
+{
+  "name": "scim2-ast-mongo",
+  "version": "0.3.2",
+  "description": "MongoDB adapter for scim2-ast",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      }
+    }
+  },
+  "keywords": [
+    "scim",
+    "filter",
+    "parse",
+    "serialize",
+    "deserialize",
+    "ast",
+    "abstract syntax tree",
+    "mongodb",
+    "mongo"
+  ],
+  "author": "woodenconsulting@gmail.com",
+  "license": "MIT",
+  "scripts": {
+    "build": "tsup src/index.ts --format cjs,esm --dts --sourcemap",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "scim2-ast": "workspace:*"
+  },
+  "peerDependencies": {
+    "mongodb": "^6.0.0"
+  },
+  "devDependencies": {
+    "mongodb": "^6.0.0",
+    "ts-node": "^10.9.2",
+    "tsup": "^8.5.1",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.18"
+  }
+}
